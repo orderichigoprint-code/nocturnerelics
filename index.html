@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nocturne Relics — Gothic Jewellery</title>
+<title id="metaTitle">Nocturne Relics — Gothic Jewellery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -18,17 +18,12 @@
     --text-muted: #a99bc2;
     --accent-violet: #9d4edd;
     --accent-bright: #d0aaff;
-    --accent-crimson: #c92a2a;
   }
 
   *, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
   }
 
   body {
@@ -38,6 +33,8 @@
     font-size: 19px;
     line-height: 1.65;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     overflow-x: hidden;
     background-image:
       radial-gradient(circle at 50% 0%, rgba(90, 24, 154, 0.24) 0%, rgba(8, 7, 13, 0.92) 58%),
@@ -47,84 +44,79 @@
       repeating-linear-gradient(-45deg, rgba(157, 78, 221, 0.03) 0px, rgba(157, 78, 221, 0.03) 1px, transparent 1px, transparent 28px);
   }
 
-  a {
-    color: var(--accent-bright);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  a:hover {
-    color: #ffffff;
-  }
-
-  /* Navigation */
+  /* Navigation (Buttons Only) */
   nav {
     position: sticky;
     top: 0;
-    background: rgba(10, 9, 16, 0.88);
+    background: rgba(10, 9, 16, 0.9);
     backdrop-filter: blur(12px);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 28px;
+    padding: 14px 24px;
     border-bottom: 1px solid var(--border-gothic);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     z-index: 30;
+    gap: 14px;
+    flex-wrap: wrap;
   }
 
-  .logo {
+  .logo-btn {
+    background: transparent;
+    border: none;
     font-family: 'Cinzel', serif;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: 3.5px;
     color: #fff;
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    cursor: pointer;
   }
 
-  .logo span {
+  .logo-btn span {
     color: var(--accent-violet);
   }
 
-  nav .links {
+  nav .nav-buttons {
     display: flex;
-    gap: 22px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
-  nav .links a {
+  .nav-btn {
+    background: rgba(24, 19, 38, 0.7);
+    border: 1px solid var(--border-gothic);
+    border-radius: 999px;
+    padding: 8px 18px;
     font-family: 'Cinzel', serif;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--text-main);
-    position: relative;
-    padding-bottom: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
   }
 
-  nav .links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 1px;
-    background: var(--accent-bright);
-    transition: width 0.25s ease;
+  .nav-btn:hover {
+    border-color: var(--accent-violet);
+    color: #fff;
   }
 
-  nav .links a:hover::after {
-    width: 100%;
+  .nav-btn.active {
+    background: linear-gradient(180deg, #7b2cbf 0%, #5a189a 100%);
+    border-color: rgba(208, 170, 255, 0.45);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(123, 44, 191, 0.4);
   }
 
   /* Hero & Skeleton Sparkles */
   .hero {
     position: relative;
     text-align: center;
-    padding: 96px 20px 82px;
-    background:
-      radial-gradient(ellipse at 50% 8%, rgba(123, 44, 191, 0.34) 0%, rgba(42, 18, 69, 0.22) 38%, rgba(8, 7, 13, 0) 72%);
+    padding: 82px 20px 68px;
+    background: radial-gradient(ellipse at 50% 8%, rgba(123, 44, 191, 0.34) 0%, rgba(42, 18, 69, 0.22) 38%, rgba(8, 7, 13, 0) 72%);
     border-bottom: 1px solid rgba(157, 78, 221, 0.16);
     overflow: hidden;
   }
@@ -168,8 +160,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 68px;
-    height: 68px;
+    width: 66px;
+    height: 66px;
     border-radius: 50%;
     border: 1px solid rgba(208, 170, 255, 0.35);
     background: radial-gradient(circle, rgba(157, 78, 221, 0.22) 0%, transparent 72%);
@@ -180,7 +172,7 @@
 
   h1 {
     font-family: 'Cinzel', serif;
-    font-size: clamp(2.3rem, 6vw, 3.4rem);
+    font-size: clamp(2.2rem, 6vw, 3.35rem);
     font-weight: 700;
     letter-spacing: 6px;
     color: #fff;
@@ -196,7 +188,7 @@
 
   .badge {
     display: inline-block;
-    margin-top: 22px;
+    margin-top: 20px;
     padding: 7px 20px;
     border: 1px solid rgba(157, 78, 221, 0.65);
     background: rgba(90, 24, 154, 0.16);
@@ -205,36 +197,50 @@
     font-family: 'Cinzel', serif;
     font-size: 13px;
     letter-spacing: 2.5px;
-    box-shadow: inset 0 0 12px rgba(157, 78, 221, 0.15);
   }
 
-  .btn {
+  .hero-cta-btn {
     display: inline-block;
-    margin-top: 28px;
+    margin-top: 26px;
     background: linear-gradient(180deg, #7b2cbf 0%, #5a189a 100%);
     color: #fff;
-    padding: 14px 36px;
+    padding: 13px 34px;
     border-radius: 999px;
     border: 1px solid rgba(208, 170, 255, 0.35);
     font-family: 'Cinzel', serif;
     letter-spacing: 2.5px;
-    font-size: 14px;
+    font-size: 13px;
+    cursor: pointer;
     box-shadow: 0 6px 22px rgba(90, 24, 154, 0.45);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .btn:hover {
-    color: #fff;
+  .hero-cta-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 28px rgba(123, 44, 191, 0.6);
   }
 
-  /* Sections */
-  section {
-    position: relative;
+  /* Button-Switched Pages */
+  main {
+    flex: 1;
     max-width: 980px;
+    width: 100%;
     margin: 0 auto;
-    padding: 68px 20px;
+    padding: 52px 20px 68px;
+  }
+
+  .page-view {
+    display: none;
+  }
+
+  .page-view.active {
+    display: block;
+    animation: fadeInPage 0.3s ease;
+  }
+
+  @keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   h2 {
@@ -252,7 +258,7 @@
     justify-content: center;
     gap: 14px;
     color: var(--accent-violet);
-    margin: 0 auto 38px;
+    margin: 0 auto 36px;
     max-width: 340px;
     font-family: 'Cinzel', serif;
     font-size: 14px;
@@ -286,16 +292,15 @@
     text-align: center;
     padding-bottom: 24px;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
 
   .item:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: rgba(157, 78, 221, 0.65);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(123, 44, 191, 0.16);
   }
 
   .photo {
@@ -306,6 +311,14 @@
     font-size: 68px;
     position: relative;
     border-bottom: 1px solid var(--border-gothic);
+    overflow: hidden;
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .photo::after {
@@ -352,9 +365,9 @@
     padding: 10px 0;
   }
 
-  .buy {
+  .buy-btn {
     display: inline-block;
-    background: rgba(90, 24, 154, 0.75);
+    background: rgba(90, 24, 154, 0.8);
     color: #fff;
     border: 1px solid rgba(208, 170, 255, 0.3);
     padding: 10px 26px;
@@ -366,9 +379,8 @@
     transition: background 0.2s ease, transform 0.2s ease;
   }
 
-  .buy:hover {
+  .buy-btn:hover {
     background: var(--border-glow);
-    color: #fff;
     transform: translateY(-1px);
   }
 
@@ -398,7 +410,7 @@
   }
 
   .box li::before {
-    content: "✦";
+    content: "\2726";
     position: absolute;
     left: 0;
     top: 1px;
@@ -412,7 +424,7 @@
   }
 
   /* Order Form */
-  form {
+  form.order-form {
     display: grid;
     gap: 15px;
     max-width: 560px;
@@ -437,7 +449,7 @@
     box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.2);
   }
 
-  button[type="submit"] {
+  .submit-btn {
     background: linear-gradient(180deg, #7b2cbf 0%, #5a189a 100%);
     color: #fff;
     border: 1px solid rgba(208, 170, 255, 0.35);
@@ -451,7 +463,7 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  button[type="submit"]:hover {
+  .submit-btn:hover {
     transform: translateY(-1px);
     box-shadow: 0 8px 26px rgba(123, 44, 191, 0.6);
   }
@@ -473,18 +485,159 @@
     display: block;
   }
 
-  /* Footer */
+  /* Footer & Secret Admin Trigger */
   footer {
     text-align: center;
-    padding: 42px 20px;
+    padding: 38px 20px;
     color: #7c7094;
     border-top: 1px solid var(--border-gothic);
     background: rgba(6, 5, 10, 0.75);
     font-size: 16px;
+    margin-top: auto;
+  }
+
+  .admin-trigger {
+    cursor: pointer;
+    user-select: none;
+    color: var(--text-muted);
+    border-bottom: 1px dotted transparent;
+    transition: border-color 0.2s ease;
+  }
+
+  .admin-trigger:hover {
+    border-bottom-color: var(--accent-violet);
+  }
+
+  /* Hidden Admin Modal */
+  .admin-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 3, 8, 0.78);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .admin-backdrop.open {
+    display: flex;
+  }
+
+  .admin-panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent-violet);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 780px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  }
+
+  .admin-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-gothic);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+
+  .admin-top h2 {
+    text-align: left;
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin: 0;
+  }
+
+  .close-admin-btn {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-gothic);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+  }
+
+  .admin-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-gothic);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .admin-section h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: var(--accent-bright);
+    margin-bottom: 12px;
+  }
+
+  .admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .admin-field label {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+  }
+
+  .admin-item-card {
+    border: 1px dashed rgba(157, 78, 221, 0.45);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: rgba(24, 19, 38, 0.65);
+  }
+
+  .admin-item-card h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .admin-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .reset-admin-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-gothic);
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .skeleton-sparkle, .btn, .item, nav .links a::after {
+    .skeleton-sparkle, .hero-cta-btn, .item, .page-view {
       animation: none !important;
       transition: none !important;
     }
@@ -493,24 +646,24 @@
 </head>
 <body>
 
-<nav>
-  <div class="logo">
+<nav aria-label="Primary pages">
+  <button type="button" class="logo-btn" onclick="switchPage('shop')">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="#9d4edd" stroke-width="1.6"/>
     </svg>
-    NOCTURNE<span>.</span>RELICS
-  </div>
-  <div class="links">
-    <a href="#shop">Shop</a>
-    <a href="#custom">Custom</a>
-    <a href="#terms">Shipping</a>
-    <a href="#order">Order</a>
+    <span id="navBrandText">NOCTURNE<span>.</span>RELICS</span>
+  </button>
+
+  <div class="nav-buttons">
+    <button type="button" class="nav-btn active" data-page="shop" onclick="switchPage('shop')">Shop</button>
+    <button type="button" class="nav-btn" data-page="custom" onclick="switchPage('custom')">Custom</button>
+    <button type="button" class="nav-btn" data-page="terms" onclick="switchPage('terms')">Shipping</button>
+    <button type="button" class="nav-btn" data-page="order" onclick="switchPage('order')">Order</button>
   </div>
 </nav>
 
 <header class="hero">
   <div class="sparkle-field" aria-hidden="true">
-    <!-- Skeleton Sparkle 1 -->
     <svg class="skeleton-sparkle" style="top: 16%; left: 10%; width: 34px; --dur: 4.8s; --delay: 0s; --rot: -12deg;" viewBox="0 0 36 36" fill="none">
       <circle cx="18" cy="14" r="9" stroke="currentColor" stroke-width="1.6"/>
       <circle cx="14.5" cy="13.5" r="2.2" fill="currentColor"/>
@@ -519,8 +672,6 @@
       <path d="M14.5 23V27.5M17 23V27.5M19 23V27.5M21.5 23V27.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       <path d="M18 2V5M18 31V34M5 14H8M28 14H31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
-
-    <!-- Skeleton Sparkle 2 -->
     <svg class="skeleton-sparkle" style="top: 22%; right: 12%; width: 38px; --dur: 5.4s; --delay: 0.9s; --rot: 14deg;" viewBox="0 0 36 36" fill="none">
       <circle cx="18" cy="14" r="9" stroke="currentColor" stroke-width="1.6"/>
       <circle cx="14.5" cy="13.5" r="2.2" fill="currentColor"/>
@@ -529,16 +680,12 @@
       <path d="M15 23V27M18 23V27M21 23V27" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       <path d="M8 6L10 8M26 20L28 22M28 6L26 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
-
-    <!-- Skeleton Sparkle 3 -->
     <svg class="skeleton-sparkle" style="bottom: 18%; left: 18%; width: 28px; --dur: 4.2s; --delay: 1.5s; --rot: 8deg;" viewBox="0 0 36 36" fill="none">
       <circle cx="18" cy="14" r="9" stroke="currentColor" stroke-width="1.7"/>
       <circle cx="14.5" cy="13.5" r="2.2" fill="currentColor"/>
       <circle cx="21.5" cy="13.5" r="2.2" fill="currentColor"/>
       <path d="M15.5 23V27M18 23V27M20.5 23V27" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
-
-    <!-- Skeleton Sparkle 4 -->
     <svg class="skeleton-sparkle" style="bottom: 22%; right: 19%; width: 30px; --dur: 5s; --delay: 0.5s; --rot: -10deg;" viewBox="0 0 36 36" fill="none">
       <circle cx="18" cy="14" r="9" stroke="currentColor" stroke-width="1.7"/>
       <circle cx="14.5" cy="13.5" r="2.2" fill="currentColor"/>
@@ -555,96 +702,320 @@
         <path d="M17.5 4.5V8.5M15.5 6.5H19.5" stroke="#9d4edd" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
     </div>
-    <h1>NOCTURNE RELICS</h1>
-    <p class="tagline">handmade gothic jewellery, forged after midnight</p>
-    <div class="badge">&#10022; NEW DROP EVERY FULL MOON &#10022;</div>
+    <h1 id="heroTitle">NOCTURNE RELICS</h1>
+    <p class="tagline" id="heroTagline">handmade gothic jewellery, forged after midnight</p>
+    <div class="badge" id="heroBadge">&#10022; NEW DROP EVERY FULL MOON &#10022;</div>
     <br>
-    <a class="btn" href="#shop">SHOP THE DROP</a>
+    <button type="button" class="hero-cta-btn" id="heroCtaBtn" onclick="switchPage('shop')">SHOP THE DROP</button>
   </div>
 </header>
 
-<section id="shop">
-  <h2>THE DROP</h2>
-  <div class="divider">&dagger; &dagger; &dagger;</div>
-  <div class="shop">
-    <div class="item">
-      <div class="photo p1" aria-hidden="true">&#129415;</div>
-      <h3>BAT WING EARRINGS</h3>
-      <p class="desc">sterling silver, amethyst drops</p>
-      <div class="price">$38</div>
-      <div><button type="button" class="buy" onclick="selectPiece('Bat Wing Earrings — $38')">SELECT PIECE</button></div>
-    </div>
-    <div class="item">
-      <div class="photo p2" aria-hidden="true">&#129656;</div>
-      <h3>BLOOD MOON NECKLACE</h3>
-      <p class="desc">garnet pendant, oxidized chain</p>
-      <div class="price">$56</div>
-      <div><button type="button" class="buy" onclick="selectPiece('Blood Moon Necklace — $56')">SELECT PIECE</button></div>
-    </div>
-    <div class="item">
-      <div class="photo p3" aria-hidden="true">&#128128;</div>
-      <h3>CATHEDRAL RING</h3>
-      <p class="desc">hand carved, black onyx</p>
-      <div class="price">$64</div>
-      <div class="sold">SOLD OUT</div>
-    </div>
-  </div>
-</section>
+<main>
+  <!-- PAGE 1: SHOP -->
+  <section id="page-shop" class="page-view active">
+    <h2 id="shopHeading">THE DROP</h2>
+    <div class="divider">&dagger; &dagger; &dagger;</div>
+    <div class="shop" id="shopGrid"></div>
+  </section>
 
-<section id="custom">
-  <h2>CUSTOM ORDERS</h2>
-  <div class="divider">&dagger; &dagger; &dagger;</div>
-  <div class="box">
-    <ul>
-      <li>Custom pieces start at <b>$80</b>, depending on stones and detail.</li>
-      <li>Send me your idea, references, and ring size if needed.</li>
-      <li>Production takes 3 to 5 weeks. Rush orders cost extra.</li>
-      <li>50% deposit to start, the rest before shipping.</li>
-    </ul>
-  </div>
-</section>
+  <!-- PAGE 2: CUSTOM -->
+  <section id="page-custom" class="page-view">
+    <h2 id="customHeading">CUSTOM ORDERS</h2>
+    <div class="divider">&dagger; &dagger; &dagger;</div>
+    <div class="box">
+      <ul id="customList"></ul>
+    </div>
+  </section>
 
-<section id="terms">
-  <h2>SHIPPING &amp; CARE</h2>
-  <div class="divider">&dagger; &dagger; &dagger;</div>
-  <div class="box">
-    <ul>
-      <li>Ships worldwide from my little studio, tracked.</li>
-      <li>Ready-made pieces ship in 3 to 5 business days.</li>
-      <li>Keep away from water and perfume to protect the stones.</li>
-      <li>Each piece is handmade, small imperfections are part of its soul.</li>
-    </ul>
-  </div>
-</section>
+  <!-- PAGE 3: SHIPPING -->
+  <section id="page-terms" class="page-view">
+    <h2 id="termsHeading">SHIPPING &amp; CARE</h2>
+    <div class="divider">&dagger; &dagger; &dagger;</div>
+    <div class="box">
+      <ul id="termsList"></ul>
+    </div>
+  </section>
 
-<section id="order">
-  <h2>ORDER FORM</h2>
-  <div class="divider">&dagger; &dagger; &dagger;</div>
-  <form id="orderForm" onsubmit="submitOrder(event)">
-    <input id="custName" placeholder="Your name" required>
-    <input id="custEmail" placeholder="Your email" type="email" required>
-    <select id="pieceSelect">
-      <option value="Bat Wing Earrings — $38">Bat Wing Earrings — $38</option>
-      <option value="Blood Moon Necklace — $56">Blood Moon Necklace — $56</option>
-      <option value="Custom piece — from $80">Custom piece — from $80</option>
-    </select>
-    <textarea id="custNotes" rows="5" placeholder="Your address, ring size, custom idea, references..."></textarea>
-    <button type="submit">SEND ORDER &#9790;</button>
-  </form>
-  <div id="orderNotice" class="order-notice" role="status" aria-live="polite"></div>
-</section>
+  <!-- PAGE 4: ORDER -->
+  <section id="page-order" class="page-view">
+    <h2 id="orderHeading">ORDER FORM</h2>
+    <div class="divider">&dagger; &dagger; &dagger;</div>
+    <form class="order-form" id="orderForm" onsubmit="submitOrder(event)">
+      <input id="custName" placeholder="Your name" required>
+      <input id="custEmail" placeholder="Your email" type="email" required>
+      <select id="pieceSelect"></select>
+      <textarea id="custNotes" rows="5" placeholder="Your address, ring size, custom idea, references..."></textarea>
+      <button type="submit" class="submit-btn">SEND ORDER &#9790;</button>
+    </form>
+    <div id="orderNotice" class="order-notice" role="status" aria-live="polite"></div>
+  </section>
+</main>
 
 <footer>
-  &copy; 2026 Nocturne Relics &middot; demo website concept<br>
+  &copy; 2026 <span class="admin-trigger" onclick="handleFooterClick()" title="Atelier">Nocturne Relics</span> &middot; demo website concept<br>
   handmade with &#9790; and silver dust
 </footer>
 
+<!-- HIDDEN ADMIN MODAL -->
+<div id="adminBackdrop" class="admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+  <div class="admin-panel">
+    <div class="admin-top">
+      <h2 id="adminModalTitle">ADMIN EDITOR</h2>
+      <button type="button" class="close-admin-btn" onclick="closeAdmin()">CLOSE</button>
+    </div>
+
+    <form id="adminForm" onsubmit="saveAdmin(event)">
+      <div class="admin-section">
+        <h3>Hero &amp; Page Headings</h3>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="admTitle">Hero Title</label>
+            <input id="admTitle" type="text">
+          </div>
+          <div class="admin-field">
+            <label for="admBadge">Badge Text</label>
+            <input id="admBadge" type="text">
+          </div>
+          <div class="admin-field">
+            <label for="admCta">Hero Button Label</label>
+            <input id="admCta" type="text">
+          </div>
+        </div>
+        <div class="admin-field" style="margin-bottom: 12px;">
+          <label for="admTagline">Tagline</label>
+          <input id="admTagline" type="text">
+        </div>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="admShopHeading">Shop Heading</label>
+            <input id="admShopHeading" type="text">
+          </div>
+          <div class="admin-field">
+            <label for="admCustomHeading">Custom Heading</label>
+            <input id="admCustomHeading" type="text">
+          </div>
+          <div class="admin-field">
+            <label for="admTermsHeading">Shipping Heading</label>
+            <input id="admTermsHeading" type="text">
+          </div>
+          <div class="admin-field">
+            <label for="admOrderHeading">Order Heading</label>
+            <input id="admOrderHeading" type="text">
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Jewellery Items (Words, Prices &amp; Images)</h3>
+        <div id="adminItemsEditor"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Custom &amp; Shipping Notes (One line per bullet)</h3>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="admCustomLines">Custom Orders Lines</label>
+            <textarea id="admCustomLines" rows="5"></textarea>
+          </div>
+          <div class="admin-field">
+            <label for="admTermsLines">Shipping &amp; Care Lines</label>
+            <textarea id="admTermsLines" rows="5"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button type="button" class="reset-admin-btn" onclick="resetAdmin()">RESET DEFAULTS</button>
+        <button type="submit" class="submit-btn" style="flex: 1;">SAVE ALL CHANGES</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
-  function selectPiece(optionValue) {
-    const sel = document.getElementById("pieceSelect");
-    if (sel) sel.value = optionValue;
-    const orderSec = document.getElementById("order");
-    if (orderSec) orderSec.scrollIntoView({ behavior: "smooth" });
+  const ADMIN_STORAGE_KEY = "nocturne_relics_admin_v1";
+  const memoryStore = {};
+
+  const DEFAULT_STORE = {
+    title: "NOCTURNE RELICS",
+    tagline: "handmade gothic jewellery, forged after midnight",
+    badge: "\u2726 NEW DROP EVERY FULL MOON \u2726",
+    cta: "SHOP THE DROP",
+    shopHeading: "THE DROP",
+    customHeading: "CUSTOM ORDERS",
+    termsHeading: "SHIPPING & CARE",
+    orderHeading: "ORDER FORM",
+    items: [
+      {
+        name: "BAT WING EARRINGS",
+        desc: "sterling silver, amethyst drops",
+        price: "$38",
+        soldOut: false,
+        emoji: "\uD83E\uDD87",
+        image: "",
+        bgClass: "p1"
+      },
+      {
+        name: "BLOOD MOON NECKLACE",
+        desc: "garnet pendant, oxidized chain",
+        price: "$56",
+        soldOut: false,
+        emoji: "\uD83E\uDE78",
+        image: "",
+        bgClass: "p2"
+      },
+      {
+        name: "CATHEDRAL RING",
+        desc: "hand carved, black onyx",
+        price: "$64",
+        soldOut: true,
+        emoji: "\uD83D\uDC80",
+        image: "",
+        bgClass: "p3"
+      }
+    ],
+    customLines: [
+      "Custom pieces start at $80, depending on stones and detail.",
+      "Send me your idea, references, and ring size if needed.",
+      "Production takes 3 to 5 weeks. Rush orders cost extra.",
+      "50% deposit to start, the rest before shipping."
+    ],
+    termsLines: [
+      "Ships worldwide from my little studio, tracked.",
+      "Ready-made pieces ship in 3 to 5 business days.",
+      "Keep away from water and perfume to protect the stones.",
+      "Each piece is handmade, small imperfections are part of its soul."
+    ]
+  };
+
+  function readStore() {
+    try {
+      return localStorage.getItem(ADMIN_STORAGE_KEY);
+    } catch {
+      return memoryStore[ADMIN_STORAGE_KEY] || null;
+    }
+  }
+
+  function writeStore(val) {
+    try {
+      localStorage.setItem(ADMIN_STORAGE_KEY, val);
+    } catch {
+      memoryStore[ADMIN_STORAGE_KEY] = val;
+    }
+  }
+
+  function clearStore() {
+    try {
+      localStorage.removeItem(ADMIN_STORAGE_KEY);
+    } catch {
+      delete memoryStore[ADMIN_STORAGE_KEY];
+    }
+  }
+
+  function cloneStore(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getStore() {
+    try {
+      const raw = readStore();
+      if (!raw) return cloneStore(DEFAULT_STORE);
+      const parsed = JSON.parse(raw);
+      return {
+        ...cloneStore(DEFAULT_STORE),
+        ...parsed,
+        items: Array.isArray(parsed.items) && parsed.items.length
+          ? parsed.items.map((it, idx) => ({ ...(DEFAULT_STORE.items[idx] || DEFAULT_STORE.items[0]), ...it }))
+          : cloneStore(DEFAULT_STORE.items),
+        customLines: Array.isArray(parsed.customLines) && parsed.customLines.length ? parsed.customLines : cloneStore(DEFAULT_STORE.customLines),
+        termsLines: Array.isArray(parsed.termsLines) && parsed.termsLines.length ? parsed.termsLines : cloneStore(DEFAULT_STORE.termsLines)
+      };
+    } catch {
+      return cloneStore(DEFAULT_STORE);
+    }
+  }
+
+  function switchPage(pageId) {
+    document.querySelectorAll(".page-view").forEach(sec => sec.classList.remove("active"));
+    const target = document.getElementById(`page-${pageId}`);
+    if (target) target.classList.add("active");
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-page") === pageId);
+    });
+  }
+
+  function renderApp() {
+    const store = getStore();
+
+    document.getElementById("metaTitle").textContent = `${store.title} — Gothic Jewellery`;
+    document.getElementById("heroTitle").textContent = store.title;
+    document.getElementById("heroTagline").textContent = store.tagline;
+    document.getElementById("heroBadge").textContent = store.badge;
+    document.getElementById("heroCtaBtn").textContent = store.cta;
+    document.getElementById("shopHeading").textContent = store.shopHeading;
+    document.getElementById("customHeading").textContent = store.customHeading;
+    document.getElementById("termsHeading").textContent = store.termsHeading;
+    document.getElementById("orderHeading").textContent = store.orderHeading;
+
+    const shopGrid = document.getElementById("shopGrid");
+    shopGrid.innerHTML = store.items.map((item, idx) => {
+      const visual = item.image
+        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">`
+        : `<span>${escapeHtml(item.emoji || "\u2726")}</span>`;
+      const actionHtml = item.soldOut
+        ? `<div class="sold">SOLD OUT</div>`
+        : `<div><button type="button" class="buy-btn" onclick="chooseItemForOrder(${idx})">ORDER PIECE</button></div>`;
+      return `
+        <article class="item">
+          <div>
+            <div class="photo ${escapeHtml(item.bgClass || "p1")}">${visual}</div>
+            <h3>${escapeHtml(item.name)}</h3>
+            <p class="desc">${escapeHtml(item.desc)}</p>
+          </div>
+          <div>
+            <div class="price">${escapeHtml(item.price)}</div>
+            ${actionHtml}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    document.getElementById("customList").innerHTML = store.customLines
+      .map(line => `<li>${escapeHtml(line)}</li>`)
+      .join("");
+
+    document.getElementById("termsList").innerHTML = store.termsLines
+      .map(line => `<li>${escapeHtml(line)}</li>`)
+      .join("");
+
+    const pieceSelect = document.getElementById("pieceSelect");
+    const availableOptions = store.items
+      .filter(it => !it.soldOut)
+      .map(it => `${it.name} — ${it.price}`);
+    availableOptions.push("Custom piece — from $80");
+
+    pieceSelect.innerHTML = availableOptions
+      .map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+      .join("");
+  }
+
+  function chooseItemForOrder(index) {
+    const store = getStore();
+    const item = store.items[index];
+    if (!item || item.soldOut) return;
+    const label = `${item.name} — ${item.price}`;
+    const select = document.getElementById("pieceSelect");
+    if (select) select.value = label;
+    switchPage("order");
   }
 
   function submitOrder(event) {
@@ -656,6 +1027,156 @@
     notice.classList.add("visible");
     event.target.reset();
   }
+
+  // --- HIDDEN ADMIN EDITOR ---
+  let draftItems = [];
+
+  function openAdmin() {
+    const store = getStore();
+    draftItems = cloneStore(store.items);
+
+    document.getElementById("admTitle").value = store.title;
+    document.getElementById("admBadge").value = store.badge;
+    document.getElementById("admCta").value = store.cta;
+    document.getElementById("admTagline").value = store.tagline;
+    document.getElementById("admShopHeading").value = store.shopHeading;
+    document.getElementById("admCustomHeading").value = store.customHeading;
+    document.getElementById("admTermsHeading").value = store.termsHeading;
+    document.getElementById("admOrderHeading").value = store.orderHeading;
+
+    document.getElementById("adminItemsEditor").innerHTML = draftItems.map((item, idx) => `
+      <div class="admin-item-card">
+        <h4>Item ${idx + 1}: ${escapeHtml(item.name)}</h4>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label>Name</label>
+            <input type="text" id="itmName-${idx}" value="${escapeHtml(item.name)}">
+          </div>
+          <div class="admin-field">
+            <label>Price</label>
+            <input type="text" id="itmPrice-${idx}" value="${escapeHtml(item.price)}">
+          </div>
+          <div class="admin-field">
+            <label>Status</label>
+            <select id="itmSold-${idx}">
+              <option value="false" ${!item.soldOut ? "selected" : ""}>Available</option>
+              <option value="true" ${item.soldOut ? "selected" : ""}>Sold Out</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label>Description</label>
+            <input type="text" id="itmDesc-${idx}" value="${escapeHtml(item.desc)}">
+          </div>
+          <div class="admin-field">
+            <label>Image URL or Upload</label>
+            <input type="text" id="itmImg-${idx}" placeholder="https://... or leave blank" value="${item.image && item.image.startsWith("data:") ? "(Uploaded Image)" : escapeHtml(item.image || "")}">
+            <input type="file" accept="image/*" style="margin-top: 6px; padding: 8px; font-size: 13px;" onchange="handleItemFile(${idx}, this)">
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("admCustomLines").value = store.customLines.join("\n");
+    document.getElementById("admTermsLines").value = store.termsLines.join("\n");
+    document.getElementById("adminBackdrop").classList.add("open");
+  }
+
+  function handleItemFile(index, inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      draftItems[index].image = e.target.result;
+      document.getElementById(`itmImg-${index}`).value = `(Uploaded: ${file.name})`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function closeAdmin() {
+    document.getElementById("adminBackdrop").classList.remove("open");
+  }
+
+  function saveAdmin(event) {
+    event.preventDefault();
+    const current = getStore();
+
+    const updatedItems = draftItems.map((item, idx) => {
+      const rawUrl = document.getElementById(`itmImg-${idx}`).value.trim();
+      let imgVal = item.image || "";
+      if (!rawUrl) {
+        imgVal = "";
+      } else if (!rawUrl.startsWith("(Uploaded")) {
+        imgVal = rawUrl;
+      }
+      return {
+        ...item,
+        name: document.getElementById(`itmName-${idx}`).value.trim() || item.name,
+        price: document.getElementById(`itmPrice-${idx}`).value.trim() || item.price,
+        desc: document.getElementById(`itmDesc-${idx}`).value.trim(),
+        soldOut: document.getElementById(`itmSold-${idx}`).value === "true",
+        image: imgVal
+      };
+    });
+
+    const customLines = document.getElementById("admCustomLines").value
+      .split("\n")
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const termsLines = document.getElementById("admTermsLines").value
+      .split("\n")
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const nextStore = {
+      ...current,
+      title: document.getElementById("admTitle").value.trim() || current.title,
+      badge: document.getElementById("admBadge").value.trim(),
+      cta: document.getElementById("admCta").value.trim() || current.cta,
+      tagline: document.getElementById("admTagline").value.trim(),
+      shopHeading: document.getElementById("admShopHeading").value.trim() || current.shopHeading,
+      customHeading: document.getElementById("admCustomHeading").value.trim() || current.customHeading,
+      termsHeading: document.getElementById("admTermsHeading").value.trim() || current.termsHeading,
+      orderHeading: document.getElementById("admOrderHeading").value.trim() || current.orderHeading,
+      items: updatedItems,
+      customLines: customLines.length ? customLines : current.customLines,
+      termsLines: termsLines.length ? termsLines : current.termsLines
+    };
+
+    writeStore(JSON.stringify(nextStore));
+    renderApp();
+    closeAdmin();
+  }
+
+  function resetAdmin() {
+    clearStore();
+    renderApp();
+    openAdmin();
+  }
+
+  let footerClicks = 0;
+  function handleFooterClick() {
+    footerClicks++;
+    if (footerClicks >= 3) {
+      footerClicks = 0;
+      openAdmin();
+    }
+  }
+
+  window.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+      closeAdmin();
+      return;
+    }
+    if (e.altKey && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+      e.preventDefault();
+      openAdmin();
+    }
+  });
+
+  renderApp();
 </script>
 
 </body>
